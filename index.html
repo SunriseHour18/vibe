@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Blackthorn Affair — An Interactive Murder Mystery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Special+Elite&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="fog" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="masthead">
+      <span class="masthead-rule"></span>
+      <h1 class="logo">The Blackthorn Affair</h1>
+      <p class="tagline">A mystery for writers, readers &amp; the dangerously curious</p>
+      <span class="masthead-rule"></span>
+    </div>
+    <nav class="hud" aria-label="Game status">
+      <div class="hud-item" id="chapter-label">Prologue</div>
+      <div class="hud-item stakes-wrap">
+        <span class="hud-label">Stakes</span>
+        <div class="stakes-bar" role="progressbar" aria-valuenow="1" aria-valuemin="1" aria-valuemax="10">
+          <div class="stakes-fill" id="stakes-fill"></div>
+        </div>
+      </div>
+      <button type="button" class="hud-btn" id="journal-toggle" aria-expanded="false">Case File</button>
+    </nav>
+  </header>
+
+  <main class="stage">
+    <article class="story-panel" id="story-panel" aria-live="polite">
+      <div class="chapter-mark" id="chapter-mark">I</div>
+      <div class="story-body" id="story-body"></div>
+      <div class="choices" id="choices" role="group" aria-label="Your decisions"></div>
+    </article>
+
+    <aside class="journal-panel" id="journal-panel" aria-hidden="true">
+      <header class="journal-header">
+        <h2>Detective's Case File</h2>
+        <button type="button" class="close-journal" id="close-journal" aria-label="Close case file">&times;</button>
+      </header>
+      <section class="journal-section">
+        <h3>Clues Discovered</h3>
+        <ul class="clue-list" id="clue-list"></ul>
+      </section>
+      <section class="journal-section">
+        <h3>Suspects</h3>
+        <ul class="suspect-list" id="suspect-list"></ul>
+      </section>
+      <section class="journal-section">
+        <h3>Your Notes</h3>
+        <p class="journal-hint" id="journal-hint">Choices you make will sharpen—or mislead—your instincts.</p>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <p>Your choices matter. The storm will not wait. Trust no confession at face value.</p>
+    <button type="button" class="text-btn" id="restart-btn" hidden>Begin again from the rain-slick drive</button>
+  </footer>
+
+  <dialog class="stakes-modal" id="stakes-modal">
+    <div class="stakes-modal-inner">
+      <p class="stakes-alert" id="stakes-alert"></p>
+      <button type="button" class="primary-btn" id="stakes-continue">Press on</button>
+    </div>
+  </dialog>
+
+  <dialog class="intro-modal" id="intro-modal">
+    <div class="intro-inner">
+      <h2>Before the lights fail</h2>
+      <p>You are <strong>Alex Mercer</strong>, a novelist invited to Blackthorn Manor—a writers' retreat cut off by storm. Tonight, celebrated mystery author <em>Elias Marsh</em> will unveil the ending of his final manuscript.</p>
+      <p>By dawn, someone in that house will be guilty of murder. You will gather clues, interrogate suspects, and decide whom to trust when the evidence contradicts the stories people tell.</p>
+      <p class="intro-note">Read carefully. Lie to liars. The best twists are the ones you earn.</p>
+      <button type="button" class="primary-btn" id="start-game">Step into the manor</button>
+    </div>
+  </dialog>
+
+  <script src="game.js"></script>
+</body>
+</html>
